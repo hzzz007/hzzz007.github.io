@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的作品集</title>
+  <style>
+    :root { --paper:#f5f1e8; --ink:#181914; --muted:#66685f; --line:#c8c3b7; --accent:#d6532b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei",sans-serif; line-height:1.7; }
+    main { width:min(900px,calc(100% - 40px)); margin:0 auto; padding:72px 0; }
+    .eyebrow { color:var(--accent); font:700 12px Consolas,monospace; }
+    h1 { margin:20px 0; font:500 clamp(48px,10vw,92px)/1.05 Georgia,"Songti SC",serif; }
+    h1 span { color:#24513d; }
+    .intro { max-width:600px; color:var(--muted); font-size:18px; }
+    h2 { margin:72px 0 20px; font:500 34px/1.2 Georgia,"Songti SC",serif; }
+    .works { display:grid; gap:14px; }
+    .card { display:block; padding:26px; border:1px solid var(--line); border-radius:6px; color:inherit; text-decoration:none; }
+    .card:hover { border-color:var(--ink); background:#fffdf7; }
+    .card small { color:var(--accent); }
+    .card strong { display:block; margin:8px 0; font-size:24px; }
+    .card p { margin:0; color:var(--muted); }
+    .contact a { margin-right:20px; color:inherit; font-weight:700; }
+    footer { margin-top:72px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">PORTFOLIO / 2026</p>
+    <h1>你好，<br>我是<span>你的名字</span>。</h1>
+    <p class="intro">这里收录我的设计、开发和其他创作。每个作品都记录了一个问题，以及我解决它的方式。</p>
+
+    <h2>精选作品</h2>
+    <div class="works">
+      <a class="card" href="#">
+        <small>PROJECT 01</small>
+        <strong>作品名称一</strong>
+        <p>一句话介绍这个作品。</p>
+      </a>
+      <a class="card" href="#">
+        <small>PROJECT 02</small>
+        <strong>作品名称二</strong>
+        <p>一句话介绍这个作品。</p>
+      </a>
+      <a class="card" href="#">
+        <small>PROJECT 03</small>
+        <strong>作品名称三</strong>
+        <p>一句话介绍这个作品。</p>
+      </a>
+    </div>
+
+    <h2>关于我</h2>
+    <p class="intro">这里填写你的专业背景、擅长的技能，以及正在寻找的合作机会。</p>
+
+    <h2>联系方式</h2>
+    <p class="contact">
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="https://github.com/hzzz007">GitHub</a>
+    </p>
+
+    <footer>© 2026 你的名字</footer>
+  </main>
+</body>
+</html>
