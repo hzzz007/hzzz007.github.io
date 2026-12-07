@@ -1,0 +1,9 @@
+{
+  "desc": "CampusDispatch local demo sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

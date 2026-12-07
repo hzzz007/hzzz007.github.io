@@ -1,0 +1,7 @@
+backend/.env
+.env
+__pycache__/
+*.py[cod]
+.venv/
+work/
+.pytest_cache/

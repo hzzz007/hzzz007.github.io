@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "CampusDispatch",
+    "navigationBarBackgroundColor": "#0d3b38",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#edf4f0",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

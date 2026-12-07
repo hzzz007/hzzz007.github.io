@@ -1,0 +1,145 @@
+<view class="page">
+  <view class="header">
+    <view class="header-actions">
+      <button class="header-button" bindtap="openRunners">运力池</button>
+      <button class="header-button subtle" bindtap="clearChat">清空</button>
+    </view>
+  </view>
+
+  <scroll-view
+    class="conversation"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    scroll-into-view="{{scrollTo}}"
+    scroll-with-animation
+  >
+    <view class="conversation-inner">
+      <view class="day-line"><text>TODAY · LOCAL AGENT</text></view>
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        id="msg-{{index}}"
+        class="message-row {{item.role}}"
+      >
+        <view wx:if="{{item.role === 'assistant'}}" class="avatar assistant-avatar">CD</view>
+        <view class="message-content">
+          <text class="message-author">{{item.role === 'assistant' ? 'Dispatcher' : 'You'}}</text>
+          <view class="bubble {{item.error ? 'bubble-error' : ''}}">
+            <text class="bubble-text" user-select>{{item.content}}</text>
+            <view wx:if="{{item.order && item.order.status === 'matched'}}" class="order-summary">
+              <view class="order-stat">
+                <text class="order-label">报价</text>
+                <text class="order-value">¥{{item.order.price}}</text>
+              </view>
+              <view class="order-stat">
+                <text class="order-label">跑手</text>
+                <text class="order-value">{{item.order.runner.name}}</text>
+              </view>
+              <view class="order-stat">
+                <text class="order-label">时段</text>
+                <text class="order-value">{{item.order.window.start}}-{{item.order.window.end}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{item.role === 'user'}}" class="avatar user-avatar">我</view>
+      </view>
+
+      <view wx:if="{{loading}}" class="message-row assistant loading-row">
+        <view class="avatar assistant-avatar">CD</view>
+        <view class="typing-bubble">
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="trace-panel">
+    <view class="trace-header" bindtap="toggleTrace">
+      <view class="trace-heading">
+        <text class="trace-kicker">AGENT TRACE</text>
+        <text class="trace-title">链路日志</text>
+      </view>
+      <view class="trace-action">
+        <text>{{traceOpen ? '收起' : '展开'}}</text>
+        <text class="trace-chevron">{{traceOpen ? '−' : '+'}}</text>
+      </view>
+    </view>
+    <scroll-view wx:if="{{traceOpen}}" class="trace-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{!hasTrace}}" class="trace-empty">完成一次派单后，这里会显示四阶段链路。</view>
+      <block wx:else>
+        <view wx:for="{{traceGroups}}" wx:key="stage" class="trace-group">
+          <view class="trace-index">{{index + 1}}</view>
+          <view class="trace-main">
+            <view class="trace-stage">[{{item.label}}]</view>
+            <view wx:if="{{item.items.length === 0}}" class="trace-empty-line">本阶段未触发</view>
+            <block wx:for="{{item.items}}" wx:for-item="entry" wx:key="title">
+              <view class="trace-entry">
+                <text class="trace-entry-title">{{entry.title}}</text>
+                <text class="trace-entry-detail" user-select>{{entry.detail}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <view class="composer">
+    <input
+      class="message-input"
+      value="{{inputValue}}"
+      placeholder="例如：3 公里，晚上 7 点到 8 点半"
+      placeholder-class="input-placeholder"
+      confirm-type="send"
+      cursor-spacing="24"
+      maxlength="500"
+      bindinput="onInput"
+      bindconfirm="sendMessage"
+    />
+    <button
+      class="send-button"
+      disabled="{{!canSend || loading}}"
+      loading="{{loading}}"
+      bindtap="sendMessage"
+    >发送</button>
+  </view>
+
+  <view wx:if="{{showRunners}}" class="overlay" bindtap="closeRunners" catchtouchmove="noop">
+    <view class="runner-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-header">
+        <view>
+          <text class="sheet-kicker">LIVE CAPACITY</text>
+          <text class="sheet-title">运力池 · {{runners.length}} 人</text>
+        </view>
+        <button class="close-button" bindtap="closeRunners">×</button>
+      </view>
+      <scroll-view class="runner-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view wx:if="{{runnersLoading}}" class="runner-loading">正在读取本地运力池...</view>
+        <view wx:for="{{runners}}" wx:key="id" class="runner-item">
+          <view class="runner-top">
+            <view class="runner-identity">
+              <view class="runner-badge">{{item.id}}</view>
+              <view>
+                <text class="runner-name">{{item.name}}</text>
+                <text class="runner-area">{{item.area}}</text>
+              </view>
+            </view>
+            <view class="runner-load">
+              <text>{{item.assigned_orders}} 单</text>
+              <text>{{item.assigned_km}} km</text>
+            </view>
+          </view>
+          <view class="busy-row">
+            <text class="busy-label">已占用</text>
+            <text class="busy-value">{{item.busyText}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
